@@ -149,9 +149,12 @@ This confirmation is required so we can retain licenses only for employees who a
 
 **Containerized setup**
 - Keep in mind that one of the main goals of compromising an employee device is internal network access
-- This can be  achievable no matter where we're executing, which include inside of something like a docker container or VM
+- This can be achievable no matter where we're executing, which includes inside of something like a docker container or VM
 - A proper ruse to get them to install a container (like an interview exercise or something) could land non-EDR execution with the ability to probe the internal network
-- If we're targeting SAAS creds, however, this won't do us much good
+- Docker Desktop also supports file sharing, so we can add a sibling container that mounts all non-protected files in `/Users/` 
+  - Macs' TCC will get angry if you try to `ls` inside of `~`, giving a prompt to the user like "Give Docker Desktop Documents Access?"
+  - So, during container build time, we can run a script that runs `ls` inside of `~` and tracks all of the non-protected files as environment variables inside the container, which the container can then mount
+    - This mostly includes `Desktop`, `Documents`, `Downloads`, `Movies`, `Music`, `Pictures`, `Public`, `.Trash`, and `Library`
   
 **File Smuggling - thanks to Print3M**
 - Rather than getting a user to download a file from a server, simply store the entire file in JavaScript
