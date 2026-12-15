@@ -54,6 +54,7 @@ Please confirm your continued need for GitHub access via the form below:
 ```
 
 - And then on the page: 
+
 ```md
 GitHub organization access is provisioned through Coinbase licensed seats.
 
