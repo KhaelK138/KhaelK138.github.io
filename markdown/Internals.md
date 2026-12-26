@@ -13,7 +13,10 @@ Most internals (at least the ones I've been on) use Active Directory, so refer t
   - [ ] `resolvectl status` can tell us where the upstream DNS servers are
   - [ ] `dig @{DNS_IP} SRV _ldap._tcp.dc._msdcs.{guessed_domain_name}` can show us there the DC SRV records are
     - This might return `NXDOMAIN` but show what the actual domain is, which we can rerun the query against
-- [ ] Check domain controller for service issues and common exploits/misconfigs (netexec modules: `ZeroLogon`, `badsuccessor`, `obsolete`, `gpp_password`)
+- [ ] Check domain controllers for missing service security options and common exploits/misconfigs 
+  - [ ] Netexec 1.6.0 has `-M enum_cve` with `smb`, which can check some vulns without credentials
+    - This checks for NTLM Reflection, Ghost SPN, NTML MIC Bypass, BadSuccessor, ESC15, Certighost, and ResetNightmare
+    - A good overall check would thus be `-M enum_cve -M zerologon -M obsolete -M gpp_password -M ms17-010 -M smbghost -M printnightmare`
 - [ ] Run full nmap scans against the known IP subranges
   - If we start with creds, many of these subranges can be found by just querying LDAP for all domain computers and seeing where they lie
   - [ ] Small UDP scans as well, especially for services like `snmp`, `ike`, and `ipmi` 
